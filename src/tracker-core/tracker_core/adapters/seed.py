@@ -218,8 +218,8 @@ def create_seed_providers() -> list[dict]:
             "last_checked": None,
             "needs_review": True,
             "content_hash": None,
-            "created_at": datetime.utcnow().isoformat() + "Z",
-            "updated_at": datetime.utcnow().isoformat() + "Z"
+            "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         }
         providers.append(provider)
     return providers
